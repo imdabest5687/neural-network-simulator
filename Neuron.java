@@ -26,9 +26,8 @@ public class Neuron {
       return threshold;
    }
    
-   public void resetValue() {
+   public void resetNInput() {
       input = 0;
-      threshold = 0;
    }
 
 }
