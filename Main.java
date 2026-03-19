@@ -28,7 +28,7 @@ public class Main {
       int round = 0;
       int rounds = 50;
       
-      Neuron a = new Neuron("a", random.nextDouble(2.0));
+      Neuron a = new Neuron("a", 0.1);
       Neuron b = new Neuron("b", random.nextDouble(2.0));
       Neuron hidden = new Neuron("hidden", random.nextDouble(2.0));
       Neuron relay = new Neuron("relay", random.nextDouble(2.0));
@@ -41,15 +41,15 @@ public class Main {
       double learningRate = 0.1;
       boolean target = true;
       
-      while (true/*round < rounds*/) {
+      while (round < rounds) {
              
-         System.out.println("Start? True or False: ");
+         /*System.out.println("Start? True or False: ");
          
          start = console.nextBoolean();
          
          if (start == false) {
             break;
-         }
+         }*/
          
          graph.clear();
          
@@ -58,7 +58,7 @@ public class Main {
          hidden.resetNInput();
          relay.resetNInput();
       
-         a.receiveSignal(1.5);
+         a.receiveSignal(0.5);
          
          System.out.println("Value of A: " + a.getValue());
          System.out.println("A is activated: " + a.activate());
@@ -90,6 +90,10 @@ public class Main {
          System.out.println("f: " + f.getWeight());
          System.out.println();
          
+         System.out.println();
+         System.out.printf("A (%.2f)/(%.2f) --%.2f--> B (%.2f)/(%.2f) --%.2f--> Hidden (%.2f)/(%.2f) %n | %n | %n %.2f %n ⌄ %n Relay (%.2f)/(%.2f) --%.2f--> B (%.2f)/(%.2f)", a.getValue(), a.getThreshold(), c.getWeight(), b.getValue(), b.getThreshold(), d.getWeight(), hidden.getValue(), hidden.getThreshold(), e.getWeight(), relay.getValue(), relay.getThreshold(), f.getWeight(), b.getValue(), b.getThreshold());
+         System.out.println();
+         System.out.println();
          
          boolean actual = hidden.activate();
       
@@ -105,11 +109,6 @@ public class Main {
          
          System.out.println("Value of Hidden: " + hidden.getValue());
          System.out.println("Hidden is activated: " + hidden.activate());
-         
-         System.out.println();
-         System.out.printf("A (%.2f)/(%.2f) --%.2f--> B (%.2f)/(%.2f) --%.2f--> Hidden (%.2f)/(%.2f) %n | %n | %n %.2f %n ⌄ %n Relay (%.2f)/(%.2f) --%.2f--> B (%.2f)/(%.2f)", a.getValue(), a.getThreshold(), c.getWeight(), b.getValue(), b.getThreshold(), d.getWeight(), hidden.getValue(), hidden.getThreshold(), e.getWeight(), relay.getValue(), relay.getThreshold(), f.getWeight(), b.getValue(), b.getThreshold());
-         System.out.println();
-         System.out.println();
          
          System.out.println("---Updated Weights---");
          System.out.println("c: " + c.getWeight());

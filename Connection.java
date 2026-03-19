@@ -1,8 +1,4 @@
-import java.util.Random;
-
 public class Connection {
-
-   Random random = new Random();
 
    private Neuron from;
    private Neuron to;
@@ -22,10 +18,6 @@ public class Connection {
    
    public double getWeight() {
       return weight;
-   }
-   
-   public void resetCValue() {
-      weight = 0;
    }
    
    public void setWeight(double newWeight) {
