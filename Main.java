@@ -1,5 +1,4 @@
 import java.util.Random;
-import java.util.Scanner;
 import java.util.concurrent.TimeUnit;
 import org.graphstream.graph.*;
 import org.graphstream.graph.implementations.*;
@@ -10,7 +9,6 @@ public class Main {
    public static void main(String[] args) {
    
       Random random = new Random();
-      Scanner console = new Scanner(System.in);
       System.setProperty("org.graphstream.ui", "swing");
       
       Graph graph = new SingleGraph("Neuron Network Sim");
@@ -22,8 +20,6 @@ public class Main {
    
       
       Viewer viewer = null;
-      
-      boolean start = true;
       
       int round = 0;
       int rounds = 50;
@@ -63,6 +59,14 @@ public class Main {
          System.out.println("Value of A: " + a.getValue());
          System.out.println("A is activated: " + a.activate());
          
+         System.out.println();
+         System.out.println("---Original Weights---");
+         System.out.println("c: " + c.getWeight());
+         System.out.println("d: " + d.getWeight());
+         System.out.println("e: " + e.getWeight());
+         System.out.println("f: " + f.getWeight());
+         System.out.println();
+         
          if (a.activate()) {
             c.transmit();
             e.transmit();
@@ -82,18 +86,10 @@ public class Main {
             d.transmit();
          }
          
-         System.out.println();
-         System.out.println("---Original Weights---");
-         System.out.println("c: " + c.getWeight());
-         System.out.println("d: " + d.getWeight());
-         System.out.println("e: " + e.getWeight());
-         System.out.println("f: " + f.getWeight());
-         System.out.println();
-         
-         System.out.println();
-         System.out.printf("A (%.2f)/(%.2f) --%.2f--> B (%.2f)/(%.2f) --%.2f--> Hidden (%.2f)/(%.2f) %n | %n | %n %.2f %n ⌄ %n Relay (%.2f)/(%.2f) --%.2f--> B (%.2f)/(%.2f)", a.getValue(), a.getThreshold(), c.getWeight(), b.getValue(), b.getThreshold(), d.getWeight(), hidden.getValue(), hidden.getThreshold(), e.getWeight(), relay.getValue(), relay.getThreshold(), f.getWeight(), b.getValue(), b.getThreshold());
-         System.out.println();
-         System.out.println();
+         double oldC = c.getWeight();
+         double oldD = d.getWeight();
+         double oldE = e.getWeight();
+         double oldF = f.getWeight();
          
          boolean actual = hidden.activate();
       
@@ -101,12 +97,25 @@ public class Main {
          int actualValue = actual ? 1:0;
          int error = targetValue - actualValue;
          
-         c.setWeight(c.getWeight() + learningRate * error);
-         d.setWeight(d.getWeight() + learningRate * error);
-         e.setWeight(e.getWeight() + learningRate * error);
-         f.setWeight(f.getWeight() + learningRate * error);
+         if (a.activate()) {
+             c.setWeight(c.getWeight() + learningRate * error);
+             e.setWeight(e.getWeight() + learningRate * error);
+         }
          
+         if (relay.activate()) {
+             f.setWeight(f.getWeight() + learningRate * error);
+         }
          
+         if (b.activate()) {
+             d.setWeight(d.getWeight() + learningRate * error);
+         }
+         
+         System.out.println();
+         System.out.printf("A (%.2f)/(%.2f) --%.2f--> B (%.2f)/(%.2f) --%.2f--> Hidden (%.2f)/(%.2f) %n | %n | %n %.2f %n ⌄ %n Relay (%.2f)/(%.2f) --%.2f--> B (%.2f)/(%.2f)", a.getValue(), a.getThreshold(), oldC, b.getValue(), b.getThreshold(), oldD, hidden.getValue(), hidden.getThreshold(), oldE, relay.getValue(), relay.getThreshold(), oldF, b.getValue(), b.getThreshold());
+         System.out.println();
+         System.out.println();
+         
+
          System.out.println("Value of Hidden: " + hidden.getValue());
          System.out.println("Hidden is activated: " + hidden.activate());
          
@@ -136,10 +145,10 @@ public class Main {
          graph.getNode("relay").setAttribute("ui.label", String.format("Relay (%.2f/%.2f)", relay.getValue(), relay.getThreshold()));
         
         
-         graph.getEdge("c").setAttribute("ui.label", String.format("%.2f", c.getWeight()));
-         graph.getEdge("d").setAttribute("ui.label", String.format("%.2f", d.getWeight()));
-         graph.getEdge("e").setAttribute("ui.label", String.format("%.2f", e.getWeight()));
-         graph.getEdge("f").setAttribute("ui.label", String.format("%.2f", f.getWeight()));
+         graph.getEdge("c").setAttribute("ui.label", String.format("%.2f", oldC));
+         graph.getEdge("d").setAttribute("ui.label", String.format("%.2f", oldD));
+         graph.getEdge("e").setAttribute("ui.label", String.format("%.2f", oldE));
+         graph.getEdge("f").setAttribute("ui.label", String.format("%.2f", oldF));
          
          graph.setAttribute("ui.stylesheet",
             "graph { fill-color: #101014; }" +
@@ -190,7 +199,7 @@ public class Main {
       
    
    }
-
-
-
+   
+   
+   
 }
