@@ -14,11 +14,14 @@ public class Connection {
       double signal = from.getValue();
       signal *= weight;
       to.receiveSignal(signal);
-   
    }
    
    public double getWeight() {
       return weight;
+   }
+   
+   public void setWeight(double newWeight) {
+      weight = newWeight;
    }
    
 }
