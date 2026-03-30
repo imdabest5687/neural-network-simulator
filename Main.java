@@ -22,7 +22,7 @@ public class Main {
       Viewer viewer = null;
       
       int round = 0;
-      int rounds = 50;
+      int rounds = 20;
       
       Neuron a = new Neuron("a", 0.1);
       Neuron b = new Neuron("b", random.nextDouble(2.0));
@@ -35,7 +35,7 @@ public class Main {
       Connection f = new Connection(relay, b, random.nextDouble(2.0));
       
       double learningRate = 0.1;
-      boolean target = true;
+      boolean target = false;
       
       while (round < rounds) {
              
@@ -189,7 +189,7 @@ public class Main {
          
          round += 1;
          try {
-             TimeUnit.MILLISECONDS.sleep(100);
+             TimeUnit.MILLISECONDS.sleep(750);
          } catch (InterruptedException ex) {
              ex.printStackTrace();
          }
